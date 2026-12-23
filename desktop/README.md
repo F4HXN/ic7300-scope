@@ -14,14 +14,14 @@ nécessaire au lancement. Le décodage CW fonctionne localement.
 
 ## Télécharger le paquet Debian
 
-**[Télécharger le .deb 1.2.1 pour Ubuntu 26.04 amd64](https://github.com/F4HXN/ic7300-scope/releases/download/desktop-v1.2.1/ic7300-scope-desktop_1.2.1-1ubuntu26.04_amd64.deb)**
+**[Télécharger le .deb 1.2.2 pour Ubuntu 26.04 amd64](https://github.com/F4HXN/ic7300-scope/releases/download/desktop-v1.2.2/ic7300-scope-desktop_1.2.2-1ubuntu26.04_amd64.deb)**
 
-[Release et empreinte SHA-256](https://github.com/F4HXN/ic7300-scope/releases/tag/desktop-v1.2.1).
+[Release et empreinte SHA-256](https://github.com/F4HXN/ic7300-scope/releases/tag/desktop-v1.2.2).
 
 ## Installer et lancer
 
 ```sh
-sudo apt install ./ic7300-scope-desktop_1.2.1-1ubuntu26.04_amd64.deb
+sudo apt install ./ic7300-scope-desktop_1.2.2-1ubuntu26.04_amd64.deb
 ic7300-scope-desktop
 ```
 
@@ -53,6 +53,16 @@ La vitesse CI-V doit correspondre à celle réglée sur le poste. Pour l'accès 
 port série, l'utilisateur doit appartenir au groupe approprié (souvent dialout).
 Ce paquet ne change pas les groupes, le pare-feu ou les services du système.
 Il n'installe pas automatiquement de serveur CAT ou de partage audio distant.
+
+Le serveur CAT est fourni dans le paquet, sans démarrage automatique. Sur le PC
+relié à la radio, il se lance ainsi (jusqu'à six programmes à la fois) :
+
+```sh
+python3 /usr/lib/ic7300-scope-desktop/app/cat_server.py
+```
+
+Pour un service qui démarre tout seul, avec le partage du son, utiliser
+`install-serveur.sh` du dépôt (voir le README principal).
 
 Le bouton **Paramètres…**, placé juste avant **À propos…**, rouvre la
 configuration de connexion, d’audio et de station. Les deux boutons sont alignés
@@ -128,7 +138,7 @@ dans `packaging/assets.lock.json` après vérification et refaire les tests.
 python3 -B -m unittest discover -s tests -v
 ic7300-scope-desktop --version
 ic7300-scope-desktop --self-test
-python3 packaging/verify-deb.py dist/ic7300-scope-desktop_1.2.1-1ubuntu26.04_amd64.deb
+python3 packaging/verify-deb.py dist/ic7300-scope-desktop_1.2.2-1ubuntu26.04_amd64.deb
 ```
 
 La vérification complète du paquet exige `fakeroot` et `dpkg`. Elle installe,

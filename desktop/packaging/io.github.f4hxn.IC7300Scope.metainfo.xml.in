@@ -25,8 +25,8 @@
   <supports><control>pointing</control><control>keyboard</control></supports>
   <recommends><display_length compare="ge">1280</display_length></recommends>
   <releases>
-    <release version="@VERSION@" date="2026-11-15">
-      <description><p>Add author and license information and desktop software-center metadata.</p></description>
+    <release version="@VERSION@" date="2026-12-23">
+      <description><p>Update the network CAT server: up to six programs at once, transmission reserved for the first one.</p></description>
     </release>
   </releases>
 </component>

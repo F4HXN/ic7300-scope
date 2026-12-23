@@ -11,7 +11,7 @@
     "ft8_encoder.py": "9882f915dcb05b1d7f73f90d8f1cb12d7f997ca349b15abd87341300e3cf62d9",
     "carnet.py": "039e654e4b7cff51e3fd633694153c1ea0882b83950513f0a33a68b7dd0f3598",
     "qrz.py": "2d07f50d6df4281a1749d8528a099c1b6a3284f6aa4bb8668bc092c906c159e8",
-    "cat_server.py": "9238fcb3c188c92a90a7e0df0c41784e75fb020b43e43ae012d21c2008cee694",
+    "cat_server.py": "969526e88fe7840d3428d5908e683ebc0bae128dce3bde7149c00ddbdce2472a",
     "memory_window.py": "dc58d0b3344fa7b4a865a187f803d56ef4df95116bd95b1761973bd136897e71",
     "sstv_window.py": "a83d2ded2b3d93ddc29fafe0edd894fd8639372d05ee6dd59cc6eeb9a91b9c91",
     "sstv.py": "4e6d7b566f19ca615384e9c12a60b7e1af73080812ce941b9f6d06ad67d67817",
@@ -21,5 +21,8 @@
     "vendor/deepcw/engine.py": "89c1658eca4842b1500cfc9c66232f72101cd697c8463c35fd0e842dd5dbc6f9",
     "vendor/deepcw/LICENSE": "a642403fa38730e625c32045d42a78a0addd218417fff61502ba302717aec410",
     "vendor/deepcw/README.md": "a7ca1acfa89fbaccf660c2e6cf53e28c241d43f05c85b5fcebe83c4ce5186d5e"
+  },
+  "source_overrides": {
+    "cat_server.py": "4a99141"
   }
 }
