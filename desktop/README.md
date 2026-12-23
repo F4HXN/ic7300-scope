@@ -111,6 +111,17 @@ ni ancien historique du dépôt de développement. La construction utilise une
 liste explicite de fichiers et un audit ; le contrôle automatique ne remplace
 pas la revue des modifications avant publication.
 
+## Construire l'AppImage
+
+Avec Docker, à partir d'un `.deb` déjà construit :
+
+```sh
+./packaging/appimage/build-appimage.sh dist/ic7300-scope-desktop_1.2.2-1ubuntu26.04_amd64.deb dist
+```
+
+L'application vient du `.deb`, sans modification. Python, Qt et les bibliothèques sont ajoutés dans un
+conteneur Ubuntu 22.04. Licences : [LICENCES.md](packaging/appimage/LICENCES.md).
+
 ## Importer une amélioration du programme de développement
 
 `SOURCE.json` indique le commit importé et les empreintes des fichiers sources.

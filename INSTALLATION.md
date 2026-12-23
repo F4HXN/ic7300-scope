@@ -22,6 +22,26 @@ Au premier lancement, renseigner la station et choisir la connexion USB ou dista
 Le bouton **Paramètres…** permet de revenir sur ces choix.
 Le `.deb` fourni cible Ubuntu 26.04 amd64. Les sections suivantes décrivent l’installation depuis les sources, notamment pour Ubuntu 24.04.
 
+## AppImage : un seul fichier, sans installation
+
+Pour Ubuntu **22.04 et plus récent**, Linux Mint 21+, Debian 12+, Fedora et les autres
+distributions récentes en 64 bits. Tout est inclus (Python, Qt, DeepCW, outils de son) : ni `apt` ni `sudo`.
+
+**[⬇ Télécharger l'AppImage 1.2.2](https://github.com/F4HXN/ic7300-scope/releases/download/desktop-v1.2.2/IC-7300-Scope-1.2.2-x86_64.AppImage)** (152 Mo)
+
+```bash
+chmod +x IC-7300-Scope-1.2.2-x86_64.AppImage
+./IC-7300-Scope-1.2.2-x86_64.AppImage             # l'application
+./IC-7300-Scope-1.2.2-x86_64.AppImage --serveur   # le serveur, sur le PC relié à la radio
+```
+
+- L'utilisateur doit avoir accès au port série : `sudo usermod -aG dialout $USER` (Fedora aussi), puis rouvrir la session.
+- FT8 et FT4 demandent **WSJT-X**, à installer à part.
+- Si le message parle de FUSE : ajouter `--appimage-extract-and-run` à la commande.
+- Les réglages sont dans `~/.config/ic7300-scope-desktop/`, les mêmes que pour le `.deb`.
+
+L'AppImage contient PyQt5 : le fichier pris comme un tout est sous **GPL v3** ; le code de l'application reste sous MIT.
+
 ## Ce qu'il faut
 
 Un seul câble USB entre l'IC-7300 et le PC suffit : il porte la commande CI-V et la carte son de la radio. Ce guide installe l'ensemble sur Ubuntu 26.04 (testé) ou 24.04.

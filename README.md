@@ -19,6 +19,26 @@ sudo apt install ./ic7300-scope-desktop_1.2.2-1ubuntu26.04_amd64.deb
 ic7300-scope-desktop
 ```
 
+### AppImage : un seul fichier, sans installation
+
+Pour Ubuntu **22.04 et plus récent**, Linux Mint 21+, Debian 12+, Fedora et les autres
+distributions récentes en 64 bits. Tout est inclus (Python, Qt, DeepCW, outils de son) : ni `apt` ni `sudo`.
+
+**[⬇ Télécharger l'AppImage 1.2.2](https://github.com/F4HXN/ic7300-scope/releases/download/desktop-v1.2.2/IC-7300-Scope-1.2.2-x86_64.AppImage)** (152 Mo)
+
+```bash
+chmod +x IC-7300-Scope-1.2.2-x86_64.AppImage
+./IC-7300-Scope-1.2.2-x86_64.AppImage             # l'application
+./IC-7300-Scope-1.2.2-x86_64.AppImage --serveur   # le serveur, sur le PC relié à la radio
+```
+
+- L'utilisateur doit avoir accès au port série : `sudo usermod -aG dialout $USER` (Fedora aussi), puis rouvrir la session.
+- FT8 et FT4 demandent **WSJT-X**, à installer à part.
+- Si le message parle de FUSE : ajouter `--appimage-extract-and-run` à la commande.
+- Les réglages sont dans `~/.config/ic7300-scope-desktop/`, les mêmes que pour le `.deb`.
+
+L'AppImage contient PyQt5 : le fichier pris comme un tout est sous **GPL v3** ; le code de l'application reste sous MIT.
+
 **Discover 6.6.6 :** si le bouton Installer est absent, élargir ou maximiser
 la fenêtre : son libellé avec le chemin complet peut manquer de place. Sa fiche
 de fichier `.deb` local peut afficher un auteur vide et une licence inconnue,
