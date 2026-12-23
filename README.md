@@ -318,6 +318,13 @@ CI-V. Les interrogations automatiques (S-mètre, scope…) sont masquées par d�
 python3 ic7300_scope.py --remote <IP-du-PC-de-la-radio>
 ```
 
+Le serveur accepte **jusqu'à six programmes à la fois**, par exemple IC-7300 Scope et
+[SDR Modulaire](https://github.com/F4HXN/sdr-modulaire). Le premier arrivé pilote la radio ; les autres
+règlent la fréquence et le mode, sans pouvoir émettre ni éteindre la radio.
+
+> Le service cherche le serveur dans `~/git/ic7300-scope` : cloner le dépôt à cet endroit.
+> Après une mise à jour (`git pull`) : `systemctl --user restart ic7300-cat-server`.
+
 > 🛡️ **Sécurité** : si la liaison se coupe (Wi-Fi, câble, PC planté), le
 > serveur remet la radio **en réception** en moins de 10 secondes. Seules les
 > adresses du réseau local sont acceptées.

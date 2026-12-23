@@ -6,6 +6,7 @@ touche jamais à la radio : lit seulement le socket de surveillance de cat_serve
 la fenêtre serveur_gui.py) et quelques indicateurs du PC.
 
     GET http://<ce PC>:7301/etat
+    GET http://<ce PC>:7301/audio-usb   {"db": crête en dBFS du son envoyé à la radio (USB), "age": s}
     POST http://<ce PC>:7301/commande   {"action": "marche" | "arret" | "deconnecter"}
 
 Les commandes passent par cat_server.py (socket de surveillance), seul à
@@ -225,6 +226,47 @@ def status(radio):
             "appli_locale": local_app(), **radio.snapshot()}
 
 
+SON_RADIO = "alsa_output.usb-Burr-Brown_from_TI_USB_Audio_CODEC-00.iec958-stereo"
+
+
+class AudioUsb:
+    """Niveau crête du son que ce PC envoie à l'IC-7300 (moniteur de la sortie USB), lu par parec
+    seulement tant qu'on le demande (arrêt 20 s après la dernière demande)."""
+
+    def __init__(self):
+        self.db, self.quand, self.demande = None, 0.0, 0.0
+        self.verrou = threading.Lock()
+        self.fil = None
+
+    def lire(self):
+        with self.verrou:
+            self.demande = time.monotonic()
+            if self.fil is None or not self.fil.is_alive():
+                self.fil = threading.Thread(target=self.boucle, daemon=True)
+                self.fil.start()
+        return {"db": self.db, "age": round(time.monotonic() - self.quand, 2) if self.quand else None}
+
+    def boucle(self):
+        import array
+        import math
+        pr = subprocess.Popen(["parec", f"--device={SON_RADIO}.monitor", "--raw", "--format=s16le",
+                               "--rate=8000", "--channels=1", "--latency-msec=50",
+                               "--client-name=audio-usb-etat"],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        try:
+            while time.monotonic() - self.demande < 20:
+                bloc = pr.stdout.read(800)                 # 50 ms
+                if not bloc:
+                    break
+                a = array.array("h", bloc[: len(bloc) // 2 * 2])
+                crete = max((abs(x) for x in a), default=0)
+                self.db = round(20 * math.log10(crete / 32768), 1) if crete > 0 else -99.0
+                self.quand = time.monotonic()
+        finally:
+            pr.kill()
+            pr.wait()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=7301)
@@ -233,6 +275,7 @@ def main():
     args = parser.parse_args()
     allowed = [ipaddress.ip_network(n.strip()) for n in args.allow.split(",")]
     radio = Radio()
+    audio = AudioUsb()
     threading.Thread(target=follow_monitor, args=(radio,), daemon=True).start()
 
     class Handler(BaseHTTPRequestHandler):
@@ -241,10 +284,12 @@ def main():
             if not any(host in net for net in allowed):
                 self.send_error(403)
                 return
-            if self.path.split("?")[0] not in ("/", "/etat"):
+            chemin = self.path.split("?")[0]
+            if chemin not in ("/", "/etat", "/audio-usb"):
                 self.send_error(404)
                 return
-            body = json.dumps(status(radio), ensure_ascii=False).encode()
+            donnees = audio.lire() if chemin == "/audio-usb" else status(radio)
+            body = json.dumps(donnees, ensure_ascii=False).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
