@@ -39,6 +39,25 @@ chmod +x IC-7300-Scope-1.2.2-x86_64.AppImage
 
 L'AppImage contient PyQt5 : le fichier pris comme un tout est sous **GPL v3** ; le code de l'application reste sous MIT.
 
+### Windows : un installateur, tout est inclus
+
+Pour **Windows 10 et 11 en 64 bits**. Python, Qt, le décodage FT8/FT4 (`jt9` et `ft8code` de WSJT-X Improved)
+et DeepCW sont dans le fichier : ni Internet ni droits d'administrateur pour l'installer.
+
+**[⬇ Télécharger l'installateur Windows 1.3](https://github.com/F4HXN/ic7300-scope/releases/download/windows-v1.3/IC-7300-Scope-1.3-Setup.exe)** (94 Mo) ·
+[Release et empreinte SHA-256](https://github.com/F4HXN/ic7300-scope/releases/tag/windows-v1.3)
+
+- Au lancement, choisir la radio : en **USB** sur ce PC, ou sur un **autre PC du réseau** qui fait tourner le serveur (Linux).
+- L'indicatif, le prénom, le QTH et le locator se règlent dans **Paramètres…**.
+- Le fichier n'est pas signé : si Windows affiche « Windows a protégé votre ordinateur », choisir « Informations complémentaires » puis « Exécuter quand même ».
+- Si aucun port COM n'apparaît, installer le pilote USB de la [page Icom du poste](https://www.icomjapan.com/lineup/products/IC-7300EUR/?open=1).
+- La CW à la pioche n'est pas possible par le réseau.
+
+**Première version Windows :** essayée sous Wine avec une radio simulée, pas encore sur un vrai Windows ni avec une vraie radio.
+Faire le premier essai d'émission à faible puissance, sur charge.
+
+L'installateur contient des composants GPL : pris comme un tout, il est sous **GPL v3** ; le code de l'application reste sous MIT.
+
 **Discover 6.6.6 :** si le bouton Installer est absent, élargir ou maximiser
 la fenêtre : son libellé avec le chemin complet peut manquer de place. Sa fiche
 de fichier `.deb` local peut afficher un auteur vide et une licence inconnue,
@@ -76,9 +95,7 @@ dans une seule fenêtre.
 
 ---
 
-**Windows, connexion USB locale :** une version expérimentale est disponible
-avec sélection du port COM et audio Windows. Voir [le guide Windows](windows/README.md)
-pour l'installation et les essais matériels restant à effectuer.
+**Sous Windows :** un [installateur autonome](#windows--un-installateur-tout-est-inclus) est disponible.
 
 ## Sommaire
 
